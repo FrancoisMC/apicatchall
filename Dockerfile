@@ -8,7 +8,13 @@ WORKDIR /app
 COPY package*.json ./
 
 # Installer les dépendances
-RUN npm ci --only=production
+# sqlite3 est un module natif : sur arm64 (musl) il n'a pas de binaire pré-compilé et doit être
+# compilé depuis les sources. On ajoute les outils de build le temps du `npm ci`, on garde libstdc++
+# (nécessaire au runtime du .node compilé), puis on retire les outils pour garder l'image légère.
+RUN apk add --no-cache libstdc++ \
+ && apk add --no-cache --virtual .build-deps python3 make g++ \
+ && npm ci --only=production \
+ && apk del .build-deps
 
 # Copier le code source
 COPY . .
