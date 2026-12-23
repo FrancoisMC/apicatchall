@@ -96,6 +96,10 @@ docker-compose up -d
 ### Variables d'environnement
 
 - `NODE_ENV=production` : Mode de production
+- `ADMIN_USER` : identifiant de l'interface (`admin` par défaut)
+- `ADMIN_PASSWORD` : mot de passe de l'interface, à définir dans un fichier `.env`. Sans lui, un mot de passe aléatoire est affiché dans les logs à chaque démarrage.
+
+Le port 8800 donne accès à l'interface en HTTP, sans chiffrement : ne l'ouvrez pas sur Internet.
 
 ## 🔒 Sécurité
 

@@ -14,6 +14,8 @@ services:
       - ./archives:/app/archives
     environment:
       - NODE_ENV=production
+      - ADMIN_USER=${ADMIN_USER:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}  # Vide : mot de passe aléatoire, affiché dans les logs
     networks:
       - apicatchall-network
 
