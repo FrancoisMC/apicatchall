@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const archiver = require('archiver');
 const Database = require('./database');
+const requireAdmin = require('./auth');
 
 const app = express();
 const PORT = 8800;
@@ -34,7 +35,7 @@ function getClientIP(req) {
 }
 
 // Route pour la configuration
-app.post('/config', (req, res) => {
+app.post('/config', requireAdmin, (req, res) => {
     const { responseCode } = req.body;
     
         if (responseCode && (responseCode === 200 || responseCode === 503)) {
@@ -54,7 +55,7 @@ app.post('/config', (req, res) => {
 
 
 // Route pour effacer toutes les données (doit être AVANT les routes catchall)
-app.post('/clear', (req, res) => {
+app.post('/clear', requireAdmin, (req, res) => {
     db.clearAllRequests((err, deletedCount) => {
         if (err) {
             console.error('Erreur lors de la suppression:', err);
@@ -73,7 +74,7 @@ app.post('/clear', (req, res) => {
 });
 
 // Route pour exporter toutes les données
-app.post('/export', (req, res) => {
+app.post('/export', requireAdmin, (req, res) => {
     // Créer le répertoire export s'il n'existe pas
     const exportDir = path.join(__dirname, 'export');
     if (!fs.existsSync(exportDir)) {
@@ -192,7 +193,7 @@ app.post('/export', (req, res) => {
 });
 
 // Route pour télécharger un ZIP de tous les fichiers exportés
-app.post('/download-zip', (req, res) => {
+app.post('/download-zip', requireAdmin, (req, res) => {
     const exportDir = path.join(__dirname, 'export');
     const archivesDir = path.join(__dirname, 'archives');
     
@@ -277,7 +278,7 @@ app.post('/download-zip', (req, res) => {
 });
 
 // Route pour supprimer une requête spécifique
-app.post('/delete-request', (req, res) => {
+app.post('/delete-request', requireAdmin, (req, res) => {
     const { id } = req.body;
     
     if (!id) {
@@ -342,7 +343,7 @@ app.use((req, res, next) => {
 });
 
 // Route GET pour afficher les données (doit être en dernier)
-app.get('/', (req, res) => {
+app.get('/', requireAdmin, (req, res) => {
     db.getAllRequests((err, requests) => {
         if (err) {
             console.error('Erreur lors de la récupération des données:', err);
@@ -358,23 +359,19 @@ app.get('/', (req, res) => {
 });
 
 // Route catchall pour toutes les autres routes GET
-app.use((req, res, next) => {
-    if (req.method === 'GET' && req.path !== '/') {
-        db.getAllRequests((err, requests) => {
-            if (err) {
-                console.error('Erreur lors de la récupération des données:', err);
-                return res.status(500).send('Erreur serveur');
-            }
-            
-            res.render('index', { 
-                requests: requests,
-                totalRequests: requests.length,
-                currentTime: new Date().toLocaleString('fr-FR')
-            });
+app.get(/.*/, requireAdmin, (req, res) => {
+    db.getAllRequests((err, requests) => {
+        if (err) {
+            console.error('Erreur lors de la récupération des données:', err);
+            return res.status(500).send('Erreur serveur');
+        }
+        
+        res.render('index', { 
+            requests: requests,
+            totalRequests: requests.length,
+            currentTime: new Date().toLocaleString('fr-FR')
         });
-    } else {
-        next();
-    }
+    });
 });
 
 // Configuration du moteur de template EJS

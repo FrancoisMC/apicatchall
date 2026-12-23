@@ -64,7 +64,7 @@ Une API JavaScript qui capture et enregistre toutes les requêtes POST et PUT da
 ```
 
 #### Visualisation
-- **GET** `http://localhost:8800` - Affiche l'interface web avec toutes les données
+- **GET** `http://localhost:8800` - Affiche l'interface web avec toutes les données (connexion requise)
 
 ## 🗄️ Base de Données
 
@@ -86,6 +86,20 @@ La base de données SQLite (`database.sqlite`) est créée automatiquement avec 
 
 ## 🛠️ Configuration
 
+### Connexion
+L'interface et les actions (`/config`, `/clear`, `/export`, `/download-zip`, `/delete-request`) demandent un identifiant et un mot de passe. La capture des requêtes POST et PUT reste ouverte.
+
+| Variable | Rôle | Défaut |
+|---|---|---|
+| `ADMIN_USER` | Identifiant | `admin` |
+| `ADMIN_PASSWORD` | Mot de passe | aléatoire, affiché au démarrage |
+
+```bash
+ADMIN_PASSWORD='un-mot-de-passe-long' npm start
+```
+
+Le mot de passe circule en clair en HTTP : sur Internet, passez par HTTPS et n'exposez pas le port 8800.
+
 ### Port
 Le serveur fonctionne par défaut sur le port **8800**. Pour changer le port, modifiez la variable `PORT` dans `server.js`.
 
@@ -97,6 +111,7 @@ La limite de taille des requêtes est fixée à 50MB. Modifiez les paramètres `
 ```
 apicatchall/
 ├── server.js          # Serveur principal Express
+├── auth.js            # Connexion à l'interface
 ├── database.js        # Module de gestion SQLite
 ├── package.json       # Dépendances et scripts
 ├── views/
