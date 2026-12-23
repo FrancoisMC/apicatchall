@@ -21,24 +21,13 @@
     "ejs": "^3.1.9",
     "express": "^5.1.0",
     "morgan": "^1.10.0",
-    "sqlite3": "^5.1.6"
+    "sqlite3": "^6.0.1"
   },
   "devDependencies": {
     "nodemon": "^3.1.10"
   },
   "overrides": {
-    "inflight": "npm:@isaacs/inflight@^1.0.6",
-    "rimraf": "^5.0.0",
-    "glob": "^10.0.0",
-    "npmlog": "npm:@npmcli/arborist@^7.0.0",
-    "gauge": "npm:@npmcli/arborist@^7.0.0",
-    "are-we-there-yet": "npm:@npmcli/arborist@^7.0.0",
-    "@npmcli/move-file": "npm:@npmcli/fs@^3.0.0"
-  },
-  "resolutions": {
-    "npmlog": "npm:@npmcli/arborist@^7.0.0",
-    "gauge": "npm:@npmcli/arborist@^7.0.0", 
-    "are-we-there-yet": "npm:@npmcli/arborist@^7.0.0",
-    "@npmcli/move-file": "npm:@npmcli/fs@^3.0.0"
+    "tar": "^8.1.0",
+    "minimatch": "^11.0.8"
   }
 }
